@@ -1,0 +1,535 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Product Ops — 100 App API Research</title>
+<style>
+body{font-family:Inter,system-ui,Arial;margin:0;background:#0b1020;color:#eaf0ff} .wrap{max-width:1450px;margin:auto;padding:36px}
+.hero{padding:34px;border:1px solid #26304d;border-radius:22px;background:linear-gradient(135deg,#141b33,#0e1427)} h1{font-size:42px;margin:0 0 10px} h2{margin-top:38px} .sub{color:#aeb9d5;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0} .card{background:#11182c;border:1px solid #26304d;border-radius:16px;padding:20px} .num{font-size:30px;font-weight:800} .label{color:#9da9c7;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#0f1629;font-size:12px} th,td{padding:10px;border-bottom:1px solid #222d48;text-align:left;vertical-align:top} th{position:sticky;top:0;background:#18213a} .scroll{overflow:auto;max-height:650px;border:1px solid #26304d;border-radius:14px} .pill{padding:4px 7px;border-radius:8px;background:#1d2a4b} a{color:#8ab4ff} code{background:#141d34;padding:3px 6px;border-radius:6px} .flow{display:flex;gap:10px;flex-wrap:wrap} .step{padding:12px 15px;border:1px solid #30405f;border-radius:12px;background:#121a30} .note{color:#aeb9d5} @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)} h1{font-size:32px}}
+</style></head><body><div class="wrap">
+<section class="hero"><div class="label">COMPOSIO TAKE-HOME • AI PRODUCT OPS</div><h1>100-App API Buildability Research</h1>
+<p class="sub">74.0% of the first-pass set was classified self-serve; 4.0% gated and 16.0% unclear. This case study is generated from a repeatable research + verification pipeline. It deliberately exposes uncertainty instead of turning missing evidence into confident claims.</p></section>
+<div class="grid">
+<div class="card"><div class="num">100</div><div class="label">APPS RESEARCHED</div></div>
+<div class="card"><div class="num">74</div><div class="label">SELF-SERVE</div></div>
+<div class="card"><div class="num">4</div><div class="label">GATED</div></div>
+<div class="card"><div class="num">52</div><div class="label">MCP SIGNALS FOUND</div></div>
+</div>
+<h2>Headline findings</h2><p class="sub">The pipeline clusters authentication, access, API surface, MCP signals and blockers. <b>These are computed from the collected evidence; rerun after human verification before presenting them as final facts.</b></p>
+<div class="grid">
+<div class="card"><div class="num">token</div><div class="label">TOP AUTH SIGNAL</div></div>
+<div class="card"><div class="num">REST</div><div class="label">TOP API SIGNAL</div></div>
+<div class="card"><div class="num">16</div><div class="label">NEEDS MANUAL REVIEW</div></div>
+<div class="card"><div class="num">No major public API blocker detected in the automated pass</div><div class="label">COMMON BLOCKER</div></div>
+</div>
+<h2>The agent workflow</h2><div class="flow"><div class="step">1. Load 100-app research set</div><div class="step">2. Search official-domain evidence</div><div class="step">3. Fetch and extract docs</div><div class="step">4. Classify auth/access/API/MCP</div><div class="step">5. Optional LLM evidence refinement</div><div class="step">6. Fresh verification sample</div><div class="step">7. Pattern analysis</div><div class="step">8. Generate this page</div></div>
+<p class="note">Human role: review the sampled evidence URLs, mark pass/fail, and investigate contradictory or gated cases. The pipeline does not fabricate missing evidence.</p>
+<h2>Verification</h2><div class="grid">
+<div class="card"><div class="num">10</div><div class="label">AUTO-CHECK SAMPLE</div></div>
+<div class="card"><div class="num">90.0%</div><div class="label">AUTOMATED AGREEMENT</div></div>
+<div class="card"><div class="num">PENDING</div><div class="label">HUMAN-VERIFIED ACCURACY</div></div>
+<div class="card"><div class="num">42</div><div class="label">RANDOM SEED</div></div>
+</div>
+<p class="note">Do not invent a human accuracy number. Open <code>data/human_review.csv</code>, check the evidence manually, then update the CSV and rerun the report.</p>
+<h2>Research table</h2><div class="scroll"><table><thead><tr><th>#</th><th>App</th><th>Category</th><th>What it does</th><th>Auth</th><th>Access</th><th>API</th><th>MCP</th><th>Buildability</th><th>Blocker</th><th>Evidence</th></tr></thead><tbody><tr>
+<td>1</td><td><b>Salesforce</b></td><td>CRM and Sales</td>
+<td>CRM and sales platform for managing customer relationships, leads, and sales workflows.</td><td>token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://www.salesforce.com/in/?ir=1&amp;bc=OTH" target="_blank">source</a> <a href="https://www.apideck.com/blog/how-to-get-your-salesforce-api-keys" target="_blank">source</a></td></tr><tr>
+<td>2</td><td><b>HubSpot</b></td><td>CRM and Sales</td>
+<td>CRM and sales platform for managing customer relationships, leads, and sales workflows.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview" target="_blank">source</a> <a href="https://developers.hubspot.com/docs/api-reference/latest/authentication/manage-oauth-tokens" target="_blank">source</a></td></tr><tr>
+<td>3</td><td><b>Pipedrive</b></td><td>CRM and Sales</td>
+<td>CRM and sales platform for managing customer relationships, leads, and sales workflows.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://www.pipedrive.com/en/features/crm-api" target="_blank">source</a> <a href="https://developers.pipedrive.com/docs/api/v1/Oauth" target="_blank">source</a></td></tr><tr>
+<td>4</td><td><b>Attio</b></td><td>CRM and Sales</td>
+<td>CRM and sales platform for managing customer relationships, leads, and sales workflows.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.attio.com/rest-api/guides/authentication" target="_blank">source</a> <a href="https://docs.attio.com/rest-api/tutorials/connect-an-app-through-oauth" target="_blank">source</a></td></tr><tr>
+<td>5</td><td><b>Twenty</b></td><td>CRM and Sales</td>
+<td>CRM and sales platform for managing customer relationships, leads, and sales workflows.</td><td>OAuth2</td>
+<td><span class="pill">Self-serve</span></td><td>GraphQL</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.twenty.com/user-guide/ai/capabilities/mcp" target="_blank">source</a> <a href="https://twenty.com" target="_blank">source</a></td></tr><tr>
+<td>6</td><td><b>Podio</b></td><td>CRM and Sales</td>
+<td>CRM and sales platform for managing customer relationships, leads, and sales workflows.</td><td>OAuth2, API key, token</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://developers.podio.com/authentication" target="_blank">source</a> <a href="https://developers.podio.com/doc/oauth-authorization" target="_blank">source</a></td></tr><tr>
+<td>7</td><td><b>Zoho CRM</b></td><td>CRM and Sales</td>
+<td>CRM and sales platform for managing customer relationships, leads, and sales workflows.</td><td>Unknown</td>
+<td><span class="pill">Mixed / plan-dependent</span></td><td>REST, GraphQL</td>
+<td>Yes</td><td>Buildable with access constraint</td>
+<td>Access depends on plan, product tier, or account configuration</td><td><a href="https://www.zoho.com/crm/developer" target="_blank">source</a> <a href="https://www.zoho.com/developer" target="_blank">source</a></td></tr><tr>
+<td>8</td><td><b>Close</b></td><td>CRM and Sales</td>
+<td>CRM and sales platform for managing customer relationships, leads, and sales workflows.</td><td>OAuth2, API key, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developer.close.com/api/overview/oauth-authentication" target="_blank">source</a> <a href="https://developer.close.com/integrations" target="_blank">source</a></td></tr><tr>
+<td>9</td><td><b>Copper</b></td><td>CRM and Sales</td>
+<td>CRM and sales platform for managing customer relationships, leads, and sales workflows.</td><td>Unknown</td>
+<td><span class="pill">Unknown</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://developer.copper.com" target="_blank">source</a> <a href="https://www.copper.com:443" target="_blank">source</a></td></tr><tr>
+<td>10</td><td><b>DealCloud</b></td><td>CRM and Sales</td>
+<td>CRM and sales platform for managing customer relationships, leads, and sales workflows.</td><td>API key</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://api.docs.dealcloud.com/docs/token" target="_blank">source</a> <a href="https://api.docs.dealcloud.com" target="_blank">source</a></td></tr><tr>
+<td>11</td><td><b>Zendesk</b></td><td>Support and Helpdesk</td>
+<td>Customer support and helpdesk platform for managing conversations, tickets, and service workflows.</td><td>OAuth2, token</td>
+<td><span class="pill">Mixed / plan-dependent</span></td><td>REST</td>
+<td>No</td><td>Buildable with access constraint</td>
+<td>Access depends on plan, product tier, or account configuration</td><td><a href="https://developer.zendesk.com/api-reference/introduction/security-and-auth" target="_blank">source</a> <a href="https://developer.zendesk.com/documentation/authentication/api-tokens-to-oauth" target="_blank">source</a></td></tr><tr>
+<td>12</td><td><b>Intercom</b></td><td>Support and Helpdesk</td>
+<td>Customer support and helpdesk platform for managing conversations, tickets, and service workflows.</td><td>Unknown</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://developers.intercom.com" target="_blank">source</a> <a href="https://www.intercom.com" target="_blank">source</a></td></tr><tr>
+<td>13</td><td><b>Freshdesk</b></td><td>Support and Helpdesk</td>
+<td>Customer support and helpdesk platform for managing conversations, tickets, and service workflows.</td><td>API key, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developer.freshdesk.com/api/v1" target="_blank">source</a> <a href="https://developers.freshdesk.com/api" target="_blank">source</a></td></tr><tr>
+<td>14</td><td><b>Front</b></td><td>Support and Helpdesk</td>
+<td>Customer support and helpdesk platform for managing conversations, tickets, and service workflows.</td><td>OAuth2</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://community.front.com/api-news-updates-40/the-front-mcp-server-is-here-beta-3712" target="_blank">source</a> <a href="https://community.front.com/p/developers" target="_blank">source</a></td></tr><tr>
+<td>15</td><td><b>Pylon</b></td><td>Support and Helpdesk</td>
+<td>Customer support and helpdesk platform for managing conversations, tickets, and service workflows.</td><td>OAuth2, API key, token</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>Yes</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://docs.usepylon.com/pylon-docs/developer/api/api-reference" target="_blank">source</a> <a href="https://www.usepylon.com/integrations/mcp" target="_blank">source</a></td></tr><tr>
+<td>16</td><td><b>LiveAgent</b></td><td>Support and Helpdesk</td>
+<td>Customer support and helpdesk platform for managing conversations, tickets, and service workflows.</td><td>API key, OAuth2</td>
+<td><span class="pill">Self-serve</span></td><td>REST, GraphQL</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://support.liveagent.com/840770-Complete-API-reference" target="_blank">source</a> <a href="https://faq.liveagent.com/640789-Where-Can-I-Find-the-LiveAgent-API-Documentation" target="_blank">source</a></td></tr><tr>
+<td>17</td><td><b>Plain</b></td><td>Support and Helpdesk</td>
+<td>Customer support and helpdesk platform for managing conversations, tickets, and service workflows.</td><td>token, API key</td>
+<td><span class="pill">Self-serve</span></td><td>GraphQL, REST, gRPC</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://www.plain.com/docs/graphql/introduction" target="_blank">source</a> <a href="https://www.plain.com" target="_blank">source</a></td></tr><tr>
+<td>18</td><td><b>Help Scout</b></td><td>Support and Helpdesk</td>
+<td>Customer support and helpdesk platform for managing conversations, tickets, and service workflows.</td><td>OAuth2, token</td>
+<td><span class="pill">Unknown</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://developer.helpscout.com/mailbox-api/overview/authentication" target="_blank">source</a> <a href="https://docs.helpscout.com/article/1141-docs-api" target="_blank">source</a></td></tr><tr>
+<td>19</td><td><b>Gorgias</b></td><td>Support and Helpdesk</td>
+<td>Customer support and helpdesk platform for managing conversations, tickets, and service workflows.</td><td>Unknown</td>
+<td><span class="pill">Unknown</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://www.gorgias.com" target="_blank">source</a></td></tr><tr>
+<td>20</td><td><b>Gladly</b></td><td>Support and Helpdesk</td>
+<td>Customer support and helpdesk platform for managing conversations, tickets, and service workflows.</td><td>OAuth2, token</td>
+<td><span class="pill">Unknown</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developer.gladly.com" target="_blank">source</a> <a href="https://www.gladly.ai/gladly-developer-platform" target="_blank">source</a></td></tr><tr>
+<td>21</td><td><b>Slack</b></td><td>Communications and Messaging</td>
+<td>Communication and messaging platform for sending, receiving, or managing messages and calls.</td><td>OAuth2, token</td>
+<td><span class="pill">Gated</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://api.slack.com/tokens" target="_blank">source</a> <a href="https://slack.com/intl/en-in" target="_blank">source</a></td></tr><tr>
+<td>22</td><td><b>Twilio</b></td><td>Communications and Messaging</td>
+<td>Communication and messaging platform for sending, receiving, or managing messages and calls.</td><td>token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://www.twilio.com/docs/iam/oauth-apps/overview" target="_blank">source</a> <a href="https://www.twilio.com/docs/iam/api-keys" target="_blank">source</a></td></tr><tr>
+<td>23</td><td><b>Zoho Cliq</b></td><td>Communications and Messaging</td>
+<td>Communication and messaging platform for sending, receiving, or managing messages and calls.</td><td>Unknown</td>
+<td><span class="pill">Mixed / plan-dependent</span></td><td>Unknown</td>
+<td>Yes</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://www.zoho.com/developer" target="_blank">source</a> <a href="https://www.zoho.com/cliq" target="_blank">source</a></td></tr><tr>
+<td>24</td><td><b>Lark</b></td><td>Communications and Messaging</td>
+<td>Communication and messaging platform for sending, receiving, or managing messages and calls.</td><td>Unknown</td>
+<td><span class="pill">Unknown</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td></td></tr><tr>
+<td>25</td><td><b>Pumble</b></td><td>Communications and Messaging</td>
+<td>Communication and messaging platform for sending, receiving, or managing messages and calls.</td><td>Unknown</td>
+<td><span class="pill">Unknown</span></td><td>Unknown</td>
+<td>Yes</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://pumble.com" target="_blank">source</a></td></tr><tr>
+<td>26</td><td><b>Discord</b></td><td>Communications and Messaging</td>
+<td>Communication and messaging platform for sending, receiving, or managing messages and calls.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://discord.com/developers/docs/social-sdk/authentication.html" target="_blank">source</a> <a href="https://docs.discord.com/developers/reference" target="_blank">source</a></td></tr><tr>
+<td>27</td><td><b>Telegram</b></td><td>Communications and Messaging</td>
+<td>Communication and messaging platform for sending, receiving, or managing messages and calls.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://core.telegram.org/bots/telegram-login" target="_blank">source</a> <a href="https://core.telegram.org/api/auth" target="_blank">source</a></td></tr><tr>
+<td>28</td><td><b>WhatsApp Business</b></td><td>Communications and Messaging</td>
+<td>Communication and messaging platform for sending, receiving, or managing messages and calls.</td><td>Unknown</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://apidog.com/blog/whatsapp-business-api-for-free" target="_blank">source</a> <a href="https://www.chatdaddy.tech/blog/whatsapp-api-free-trial" target="_blank">source</a></td></tr><tr>
+<td>29</td><td><b>Aircall</b></td><td>Communications and Messaging</td>
+<td>Communication and messaging platform for sending, receiving, or managing messages and calls.</td><td>API key, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developer.aircall.io/docs/basic-authentication" target="_blank">source</a> <a href="https://developer.aircall.io/docs/launch-process" target="_blank">source</a></td></tr><tr>
+<td>30</td><td><b>Vonage</b></td><td>Communications and Messaging</td>
+<td>Communication and messaging platform for sending, receiving, or managing messages and calls.</td><td>JWT</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developer.vonage.com/en/getting-started/concepts/authentication" target="_blank">source</a> <a href="https://developer.vonage.com/en/documentation" target="_blank">source</a></td></tr><tr>
+<td>31</td><td><b>Google Ads</b></td><td>Marketing, Ads, Email and Social</td>
+<td>Marketing, advertising, email, or social platform for audience engagement and campaign workflows.</td><td>OAuth2</td>
+<td><span class="pill">Self-serve</span></td><td>gRPC</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developers.google.com/google-ads/api/rest/auth" target="_blank">source</a> <a href="https://developers.google.com/google-ads/api/docs/oauth/overview" target="_blank">source</a></td></tr><tr>
+<td>32</td><td><b>Meta Ads</b></td><td>Marketing, Ads, Email and Social</td>
+<td>Marketing, advertising, email, or social platform for audience engagement and campaign workflows.</td><td>OAuth2, token, API key</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://www.get-ryze.ai/blog/mcp-meta-ads-model-context-protocol-for-meta-marketing-api" target="_blank">source</a> <a href="https://soku.ai/blog/meta-ads-mcp-guide" target="_blank">source</a></td></tr><tr>
+<td>33</td><td><b>LinkedIn Ads</b></td><td>Marketing, Ads, Email and Social</td>
+<td>Marketing, advertising, email, or social platform for audience engagement and campaign workflows.</td><td>OAuth2</td>
+<td><span class="pill">Mixed / plan-dependent</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access" target="_blank">source</a> <a href="https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication" target="_blank">source</a></td></tr><tr>
+<td>34</td><td><b>GoHighLevel</b></td><td>Marketing, Ads, Email and Social</td>
+<td>Marketing, advertising, email, or social platform for audience engagement and campaign workflows.</td><td>OAuth2, token, API key</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://help.gohighlevel.com/support/solutions/articles/48001060529-highlevel-api-documentation" target="_blank">source</a> <a href="https://marketplace.gohighlevel.com/docs/Authorization/OAuth2.0/index.html" target="_blank">source</a></td></tr><tr>
+<td>35</td><td><b>Mailchimp</b></td><td>Marketing, Ads, Email and Social</td>
+<td>Marketing, advertising, email, or social platform for audience engagement and campaign workflows.</td><td>API key</td>
+<td><span class="pill">Gated</span></td><td>GraphQL</td>
+<td>Yes</td><td>Buildable with access constraint</td>
+<td>Developer credentials or plan/access approval may be required</td><td><a href="https://mailchimp.com/developer/transactional/guides/how-to-use-mailchimps-transactional-messaging-mcp" target="_blank">source</a> <a href="https://mailchimp.com/developer" target="_blank">source</a></td></tr><tr>
+<td>36</td><td><b>Klaviyo</b></td><td>Marketing, Ads, Email and Social</td>
+<td>Marketing, advertising, email, or social platform for audience engagement and campaign workflows.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://academy.klaviyo.com/en-us/courses/build-an-oauth-app-with-klaviyo/lessons/set-up-your-oauth-flow" target="_blank">source</a> <a href="https://developers.klaviyo.com/en/docs/authenticate_" target="_blank">source</a></td></tr><tr>
+<td>37</td><td><b>systeme.io</b></td><td>Marketing, Ads, Email and Social</td>
+<td>Marketing, advertising, email, or social platform for audience engagement and campaign workflows.</td><td>API key</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>Yes</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://help.systeme.io/article/2323-how-to-create-a-public-api-key-on-systeme-io" target="_blank">source</a> <a href="https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp" target="_blank">source</a></td></tr><tr>
+<td>38</td><td><b>Pinterest</b></td><td>Marketing, Ads, Email and Social</td>
+<td>Marketing, advertising, email, or social platform for audience engagement and campaign workflows.</td><td>Unknown</td>
+<td><span class="pill">Unknown</span></td><td>REST</td>
+<td>No</td><td>Buildable with auth uncertainty</td>
+<td>API exists but authentication mechanism needs confirmation</td><td><a href="https://developers.pinterest.com" target="_blank">source</a></td></tr><tr>
+<td>39</td><td><b>Threads</b></td><td>Marketing, Ads, Email and Social</td>
+<td>Marketing, advertising, email, or social platform for audience engagement and campaign workflows.</td><td>OAuth2, API key, token</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>Yes</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://github.com/quinnjr/threads-mcp" target="_blank">source</a> <a href="https://github.com/griffinwork40/threads-mcp" target="_blank">source</a></td></tr><tr>
+<td>40</td><td><b>SendGrid</b></td><td>Marketing, Ads, Email and Social</td>
+<td>Marketing, advertising, email, or social platform for audience engagement and campaign workflows.</td><td>API key</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://support.sendgrid.com/hc/en-us/articles/35270136965403-Twilio-SendGrid-Trial-Account-Plan" target="_blank">source</a> <a href="https://www.twilio.com:443/docs/sendgrid" target="_blank">source</a></td></tr><tr>
+<td>41</td><td><b>Shopify</b></td><td>Ecommerce</td>
+<td>Ecommerce platform for managing online stores, products, orders, and commerce workflows.</td><td>token</td>
+<td><span class="pill">Unknown</span></td><td>REST, GraphQL</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://shopify.dev/docs/api" target="_blank">source</a> <a href="https://shopify.dev/changelog" target="_blank">source</a></td></tr><tr>
+<td>42</td><td><b>WooCommerce</b></td><td>Ecommerce</td>
+<td>Ecommerce platform for managing online stores, products, orders, and commerce workflows.</td><td>API key</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developer.woocommerce.com/docs/apis/rest-api" target="_blank">source</a> <a href="https://woocommerce.com/document/woocommerce-rest-api" target="_blank">source</a></td></tr><tr>
+<td>43</td><td><b>BigCommerce</b></td><td>Ecommerce</td>
+<td>Ecommerce platform for managing online stores, products, orders, and commerce workflows.</td><td>OAuth2, token, JWT</td>
+<td><span class="pill">Self-serve</span></td><td>REST, GraphQL</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.bigcommerce.com/developer/docs/overview/api-fundamentals/api-accounts" target="_blank">source</a> <a href="https://docs.bigcommerce.com/developer/docs/overview/quick-start" target="_blank">source</a></td></tr><tr>
+<td>44</td><td><b>Salesforce Commerce Cloud</b></td><td>Ecommerce</td>
+<td>Ecommerce platform for managing online stores, products, orders, and commerce workflows.</td><td>OAuth2, API key, Basic, token, JWT</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://salesforcecommercecloud.github.io/b2c-developer-tooling/guide/authentication.html" target="_blank">source</a> <a href="https://salesforcecommercecloud.github.io/b2c-dev-doc" target="_blank">source</a></td></tr><tr>
+<td>45</td><td><b>Magento</b></td><td>Ecommerce</td>
+<td>Ecommerce platform for managing online stores, products, orders, and commerce workflows.</td><td>token</td>
+<td><span class="pill">Unknown</span></td><td>REST, GraphQL</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-oauth" target="_blank">source</a> <a href="https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/prerequisites/authentication-keys" target="_blank">source</a></td></tr><tr>
+<td>46</td><td><b>Squarespace</b></td><td>Ecommerce</td>
+<td>Ecommerce platform for managing online stores, products, orders, and commerce workflows.</td><td>token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developers.squarespace.com" target="_blank">source</a> <a href="https://developers.squarespace.com/commerce-apis/contacts" target="_blank">source</a></td></tr><tr>
+<td>47</td><td><b>Ecwid</b></td><td>Ecommerce</td>
+<td>Ecommerce platform for managing online stores, products, orders, and commerce workflows.</td><td>OAuth2</td>
+<td><span class="pill">Unknown</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.ecwid.com/api-reference" target="_blank">source</a> <a href="https://developers.ecwid.com" target="_blank">source</a></td></tr><tr>
+<td>48</td><td><b>Gumroad</b></td><td>Ecommerce</td>
+<td>Ecommerce platform for managing online stores, products, orders, and commerce workflows.</td><td>token, OAuth2, API key</td>
+<td><span class="pill">Self-serve</span></td><td>REST, GraphQL</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://rollout.com/integration-guides/gumroad/api-essentials" target="_blank">source</a> <a href="https://apitracker.io/a/gumroad" target="_blank">source</a></td></tr><tr>
+<td>49</td><td><b>Amazon Selling Partner</b></td><td>Ecommerce</td>
+<td>Ecommerce platform for managing online stores, products, orders, and commerce workflows.</td><td>OAuth2</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-gen-ai-selling-partner-api/integrating-sp-api.html" target="_blank">source</a> <a href="https://developer-docs.amazon/sp-api" target="_blank">source</a></td></tr><tr>
+<td>50</td><td><b>fanbasis</b></td><td>Ecommerce</td>
+<td>Ecommerce platform for managing online stores, products, orders, and commerce workflows.</td><td>token</td>
+<td><span class="pill">Gated</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://dev-docs.fanbasis.com/login.html" target="_blank">source</a> <a href="https://commas.com" target="_blank">source</a></td></tr><tr>
+<td>51</td><td><b>DataForSEO</b></td><td>Data, SEO and Scraping</td>
+<td>Data, SEO, web research, or scraping platform for collecting and analyzing web or business data.</td><td>API key, token</td>
+<td><span class="pill">Self-serve</span></td><td>SOAP</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://dataforseo.com/blog/a-kickstart-guide-to-using-dataforseo-apis" target="_blank">source</a> <a href="https://docs.dataforseo.com/v3" target="_blank">source</a></td></tr><tr>
+<td>52</td><td><b>SE Ranking</b></td><td>Data, SEO and Scraping</td>
+<td>Data, SEO, web research, or scraping platform for collecting and analyzing web or business data.</td><td>API key</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://seranking.com/api.html" target="_blank">source</a> <a href="https://seranking.com/api-pricing.html" target="_blank">source</a></td></tr><tr>
+<td>53</td><td><b>Ahrefs</b></td><td>Data, SEO and Scraping</td>
+<td>Data, SEO, web research, or scraping platform for collecting and analyzing web or business data.</td><td>API key</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.ahrefs.com" target="_blank">source</a> <a href="https://docs.ahrefs.com/en/api/docs/api-keys-creation-and-management" target="_blank">source</a></td></tr><tr>
+<td>54</td><td><b>MrScraper</b></td><td>Data, SEO and Scraping</td>
+<td>Data, SEO, web research, or scraping platform for collecting and analyzing web or business data.</td><td>token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.mrscraper.com/docs/getting-started/overview" target="_blank">source</a> <a href="https://mrscraper.com" target="_blank">source</a></td></tr><tr>
+<td>55</td><td><b>Apify</b></td><td>Data, SEO and Scraping</td>
+<td>Data, SEO, web research, or scraping platform for collecting and analyzing web or business data.</td><td>OAuth2, API key, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.apify.com/integrations/mcp" target="_blank">source</a> <a href="https://docs.apify.com/integrations/mcp-connectors" target="_blank">source</a></td></tr><tr>
+<td>56</td><td><b>Firecrawl</b></td><td>Data, SEO and Scraping</td>
+<td>Data, SEO, web research, or scraping platform for collecting and analyzing web or business data.</td><td>API key, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.firecrawl.dev/mcp-server/oauth" target="_blank">source</a> <a href="https://docs.firecrawl.dev/ai-onboarding" target="_blank">source</a></td></tr><tr>
+<td>57</td><td><b>Bright Data</b></td><td>Data, SEO and Scraping</td>
+<td>Data, SEO, web research, or scraping platform for collecting and analyzing web or business data.</td><td>API key</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.brightdata.com/api-reference/authentication" target="_blank">source</a> <a href="https://brightdata.com/blog/ai/enterprise-mcp-server" target="_blank">source</a></td></tr><tr>
+<td>58</td><td><b>Sherlock</b></td><td>Data, SEO and Scraping</td>
+<td>Data, SEO, web research, or scraping platform for collecting and analyzing web or business data.</td><td>Unknown</td>
+<td><span class="pill">Unknown</span></td><td>REST, GraphQL</td>
+<td>No</td><td>Buildable with auth uncertainty</td>
+<td>API exists but authentication mechanism needs confirmation</td><td><a href="https://docs.github.com/en" target="_blank">source</a> <a href="https://github.com/reference" target="_blank">source</a></td></tr><tr>
+<td>59</td><td><b>Waterfall.io</b></td><td>Data, SEO and Scraping</td>
+<td>Data, SEO, web research, or scraping platform for collecting and analyzing web or business data.</td><td>API key</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://docs.waterfall.io/v1/api-keys-create" target="_blank">source</a> <a href="https://docs.waterfall.io/v1/authentication" target="_blank">source</a></td></tr><tr>
+<td>60</td><td><b>Clay</b></td><td>Data, SEO and Scraping</td>
+<td>Data, SEO, web research, or scraping platform for collecting and analyzing web or business data.</td><td>Unknown</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://www.clay.com/agent-plugin" target="_blank">source</a> <a href="https://university.clay.com/docs" target="_blank">source</a></td></tr><tr>
+<td>61</td><td><b>GitHub</b></td><td>Developer, Infra and Data platforms</td>
+<td>Developer infrastructure or data platform providing APIs, cloud services, databases, or observability.</td><td>OAuth2, Basic, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api" target="_blank">source</a> <a href="https://github.com/github/docs/blob/main/content/rest/authentication/authenticating-to-the-rest-api.md" target="_blank">source</a></td></tr><tr>
+<td>62</td><td><b>Vercel</b></td><td>Developer, Infra and Data platforms</td>
+<td>Developer infrastructure or data platform providing APIs, cloud services, databases, or observability.</td><td>OAuth2, API key, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://vercel.com/login?next=%2Fdevelopers" target="_blank">source</a> <a href="https://vercel.com/login?next=%2Fdeveloper" target="_blank">source</a></td></tr><tr>
+<td>63</td><td><b>Netlify</b></td><td>Developer, Infra and Data platforms</td>
+<td>Developer infrastructure or data platform providing APIs, cloud services, databases, or observability.</td><td>API key, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://www.netlify.com/pricing" target="_blank">source</a> <a href="https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api" target="_blank">source</a></td></tr><tr>
+<td>64</td><td><b>Cloudflare</b></td><td>Developer, Infra and Data platforms</td>
+<td>Developer infrastructure or data platform providing APIs, cloud services, databases, or observability.</td><td>token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developers.cloudflare.com/fundamentals/oauth/create-an-oauth-client" target="_blank">source</a> <a href="https://developers.cloudflare.com/fundamentals/api/how-to/make-api-calls" target="_blank">source</a></td></tr><tr>
+<td>65</td><td><b>Supabase</b></td><td>Developer, Infra and Data platforms</td>
+<td>Developer infrastructure or data platform providing APIs, cloud services, databases, or observability.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://supabase.com/docs/reference/api/introduction" target="_blank">source</a> <a href="https://supabase.com/docs/guides/auth" target="_blank">source</a></td></tr><tr>
+<td>66</td><td><b>Neo4j</b></td><td>Developer, Infra and Data platforms</td>
+<td>Developer infrastructure or data platform providing APIs, cloud services, databases, or observability.</td><td>token</td>
+<td><span class="pill">Self-serve</span></td><td>REST, GraphQL</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://neo4j.com/docs/aura/api/authentication" target="_blank">source</a> <a href="https://neo4j.com/docs/rest-docs/current" target="_blank">source</a></td></tr><tr>
+<td>67</td><td><b>Snowflake</b></td><td>Developer, Infra and Data platforms</td>
+<td>Developer infrastructure or data platform providing APIs, cloud services, databases, or observability.</td><td>OAuth2, token, JWT</td>
+<td><span class="pill">Unknown</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.snowflake.com/en/developer-guide/snowflake-rest-api/authentication" target="_blank">source</a> <a href="https://docs.snowflake.com/en/developer-guide/sql-api/authenticating" target="_blank">source</a></td></tr><tr>
+<td>68</td><td><b>MongoDB Atlas</b></td><td>Developer, Infra and Data platforms</td>
+<td>Developer infrastructure or data platform providing APIs, cloud services, databases, or observability.</td><td>token</td>
+<td><span class="pill">Unknown</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://www.mongodb.com/docs/api" target="_blank">source</a> <a href="https://www.mongodb.com/docs/atlas/api" target="_blank">source</a></td></tr><tr>
+<td>69</td><td><b>Datadog</b></td><td>Developer, Infra and Data platforms</td>
+<td>Developer infrastructure or data platform providing APIs, cloud services, databases, or observability.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>Yes</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://www.datadoghq.com/blog/datadog-api-authentication" target="_blank">source</a> <a href="https://docs.datadoghq.com/api/latest/authentication" target="_blank">source</a></td></tr><tr>
+<td>70</td><td><b>Sentry</b></td><td>Developer, Infra and Data platforms</td>
+<td>Developer infrastructure or data platform providing APIs, cloud services, databases, or observability.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.sentry.io/api/auth" target="_blank">source</a> <a href="https://docs.sentry.io/product/partnership-platform/oauth-integration" target="_blank">source</a></td></tr><tr>
+<td>71</td><td><b>Notion</b></td><td>Productivity and Project Management</td>
+<td>Productivity and project-management platform for organizing work, documents, tasks, or collaboration.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developers.notion.com/guides/get-started/authorization" target="_blank">source</a> <a href="https://developers.notion.com/reference/authentication" target="_blank">source</a></td></tr><tr>
+<td>72</td><td><b>Airtable</b></td><td>Productivity and Project Management</td>
+<td>Productivity and project-management platform for organizing work, documents, tasks, or collaboration.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://support.airtable.com/articles/2022585894-airtable-enterprise-api" target="_blank">source</a> <a href="https://airtable.com/developers/agents/mcp/getting-started" target="_blank">source</a></td></tr><tr>
+<td>73</td><td><b>Linear</b></td><td>Productivity and Project Management</td>
+<td>Productivity and project-management platform for organizing work, documents, tasks, or collaboration.</td><td>OAuth2, API key</td>
+<td><span class="pill">Self-serve</span></td><td>GraphQL</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://linear.app/docs/mcp" target="_blank">source</a> <a href="https://linear.app/developers" target="_blank">source</a></td></tr><tr>
+<td>74</td><td><b>Jira</b></td><td>Productivity and Project Management</td>
+<td>Productivity and project-management platform for organizing work, documents, tasks, or collaboration.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developer.atlassian.com/server/jira/platform/jira-rest-api-example-oauth-authentication-6291692" target="_blank">source</a> <a href="https://developer.atlassian.com/server/jira/platform/oauth" target="_blank">source</a></td></tr><tr>
+<td>75</td><td><b>Asana</b></td><td>Productivity and Project Management</td>
+<td>Productivity and project-management platform for organizing work, documents, tasks, or collaboration.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developers.asana.com/docs/overview" target="_blank">source</a> <a href="https://developers.asana.com/reference/rest-api-reference" target="_blank">source</a></td></tr><tr>
+<td>76</td><td><b>Monday.com</b></td><td>Productivity and Project Management</td>
+<td>Productivity and project-management platform for organizing work, documents, tasks, or collaboration.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>GraphQL</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://support.monday.com/hc/en-us/articles/360005144659-Does-monday-com-have-an-API" target="_blank">source</a> <a href="https://support.monday.com/hc/en-us/articles/360013465599-API-Quickstart-Tutorial-Javascript" target="_blank">source</a></td></tr><tr>
+<td>77</td><td><b>ClickUp</b></td><td>Productivity and Project Management</td>
+<td>Productivity and project-management platform for organizing work, documents, tasks, or collaboration.</td><td>OAuth2</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>Yes</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://developer.clickup.com/docs/authentication" target="_blank">source</a> <a href="https://developer.clickup.com" target="_blank">source</a></td></tr><tr>
+<td>78</td><td><b>Coda</b></td><td>Productivity and Project Management</td>
+<td>Productivity and project-management platform for organizing work, documents, tasks, or collaboration.</td><td>token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://coda.io/packs/build/latest/guides/basics/authentication/oauth2" target="_blank">source</a> <a href="https://coda.io/packs/build/latest/tutorials/build/oauth" target="_blank">source</a></td></tr><tr>
+<td>79</td><td><b>Smartsheet</b></td><td>Productivity and Project Management</td>
+<td>Productivity and project-management platform for organizing work, documents, tasks, or collaboration.</td><td>token</td>
+<td><span class="pill">Gated</span></td><td>REST</td>
+<td>Yes</td><td>Buildable with access constraint</td>
+<td>Developer credentials or plan/access approval may be required</td><td><a href="https://www.smartsheet.com/content-center/product-insights/product-updates/introducing-smartsheet-mcp-server" target="_blank">source</a> <a href="https://www.smartsheet.com/content-center/smartsheet-mcp-server-now-generally-available" target="_blank">source</a></td></tr><tr>
+<td>80</td><td><b>Harvest</b></td><td>Productivity and Project Management</td>
+<td>Productivity and project-management platform for organizing work, documents, tasks, or collaboration.</td><td>Unknown</td>
+<td><span class="pill">Unknown</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td></td></tr><tr>
+<td>81</td><td><b>Stripe</b></td><td>Finance and Fintech</td>
+<td>Financial or fintech platform for payments, accounting, banking, research, or financial workflows.</td><td>API key</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.stripe.com/stripe-apps/api-authentication/oauth" target="_blank">source</a> <a href="https://docs.stripe.com/stripe-apps/api-authentication" target="_blank">source</a></td></tr><tr>
+<td>82</td><td><b>Plaid</b></td><td>Finance and Fintech</td>
+<td>Financial or fintech platform for payments, accounting, banking, research, or financial workflows.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://plaid.com/plaid-exchange/docs/authentication" target="_blank">source</a> <a href="https://plaid.com/core-exchange/docs/authentication" target="_blank">source</a></td></tr><tr>
+<td>83</td><td><b>Binance</b></td><td>Finance and Fintech</td>
+<td>Financial or fintech platform for payments, accounting, banking, research, or financial workflows.</td><td>API key</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://github.com/binance/binance-spot-api-docs" target="_blank">source</a> <a href="https://github.com/binance-exchange/binance-official-api-docs" target="_blank">source</a></td></tr><tr>
+<td>84</td><td><b>Paygent Connect</b></td><td>Finance and Fintech</td>
+<td>Financial or fintech platform for payments, accounting, banking, research, or financial workflows.</td><td>token, OAuth2, API key, Basic, JWT</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://stackoverflow.blog/2026/01/21/is-that-allowed-authentication-and-authorization-in-model-context-protocol" target="_blank">source</a> <a href="https://developers.google.com/pay/api/web/guides/use-pay-wallet-mcp" target="_blank">source</a></td></tr><tr>
+<td>85</td><td><b>iPayX</b></td><td>Finance and Fintech</td>
+<td>Financial or fintech platform for payments, accounting, banking, research, or financial workflows.</td><td>token, API key</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>Yes</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://github.com/iPAYX-Technologies/mcp-fx-audit" target="_blank">source</a> <a href="https://mcpplaygroundonline.com/mcp-servers/io-github-ipayx-stellar-fx-audit" target="_blank">source</a></td></tr><tr>
+<td>86</td><td><b>QuickBooks</b></td><td>Finance and Fintech</td>
+<td>Financial or fintech platform for payments, accounting, banking, research, or financial workflows.</td><td>OAuth2, API key, token, Basic</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://dev.to/zuplo/quickbooks-api-complete-developers-guide-2026-3l77" target="_blank">source</a> <a href="https://satvasolutions.com/blog/quickbooks-online-api-guide" target="_blank">source</a></td></tr><tr>
+<td>87</td><td><b>Xero</b></td><td>Finance and Fintech</td>
+<td>Financial or fintech platform for payments, accounting, banking, research, or financial workflows.</td><td>token, OAuth2</td>
+<td><span class="pill">Self-serve</span></td><td>REST, SOAP</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developer.xero.com" target="_blank">source</a> <a href="https://devblog.xero.com/xero-introduces-new-model-context-protocol-server-for-smarter-accounting-4d195ccaeda5?gi=7d2a0dcc6e56" target="_blank">source</a></td></tr><tr>
+<td>88</td><td><b>Brex</b></td><td>Finance and Fintech</td>
+<td>Financial or fintech platform for payments, accounting, banking, research, or financial workflows.</td><td>Unknown</td>
+<td><span class="pill">Unknown</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://developer.brex.com/guides/authentication" target="_blank">source</a> <a href="https://developer.brex.com" target="_blank">source</a></td></tr><tr>
+<td>89</td><td><b>Ramp</b></td><td>Finance and Fintech</td>
+<td>Financial or fintech platform for payments, accounting, banking, research, or financial workflows.</td><td>token</td>
+<td><span class="pill">Mixed / plan-dependent</span></td><td>Unknown</td>
+<td>Yes</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://docs.ramp.com/developer-api/v1" target="_blank">source</a> <a href="https://docs.ramp.com/developer-api/v1/ramp-mcp" target="_blank">source</a></td></tr><tr>
+<td>90</td><td><b>PitchBook</b></td><td>Finance and Fintech</td>
+<td>Financial or fintech platform for payments, accounting, banking, research, or financial workflows.</td><td>OAuth2, API key, token</td>
+<td><span class="pill">Mixed / plan-dependent</span></td><td>REST, GraphQL</td>
+<td>No</td><td>Buildable with access constraint</td>
+<td>Access depends on plan, product tier, or account configuration</td><td><a href="https://apitracker.io/a/pitchbook" target="_blank">source</a> <a href="https://scrapegraphai.com/blog/pitchbook-api" target="_blank">source</a></td></tr><tr>
+<td>91</td><td><b>NotebookLM</b></td><td>AI, Research and Media-native</td>
+<td>AI, research, content, meeting, or media-native platform with agent-relevant workflows.</td><td>token</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>Yes</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://docs.cloud.google.com/docs" target="_blank">source</a> <a href="https://cloud.google.com/developers" target="_blank">source</a></td></tr><tr>
+<td>92</td><td><b>Otter AI</b></td><td>AI, Research and Media-native</td>
+<td>AI, research, content, meeting, or media-native platform with agent-relevant workflows.</td><td>API key</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://help.otter.ai/hc/en-us/articles/27616131311127-Connect-Otter-to-Zapier" target="_blank">source</a> <a href="https://help.otter.ai/hc/en-us" target="_blank">source</a></td></tr><tr>
+<td>93</td><td><b>Fathom</b></td><td>AI, Research and Media-native</td>
+<td>AI, research, content, meeting, or media-native platform with agent-relevant workflows.</td><td>token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://help.fathom.video/en/articles/8368641" target="_blank">source</a> <a href="https://help.fathom.video/en/articles/11497793" target="_blank">source</a></td></tr><tr>
+<td>94</td><td><b>Consensus</b></td><td>AI, Research and Media-native</td>
+<td>AI, research, content, meeting, or media-native platform with agent-relevant workflows.</td><td>Unknown</td>
+<td><span class="pill">Unknown</span></td><td>Unknown</td>
+<td>No</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td></td></tr><tr>
+<td>95</td><td><b>Reducto</b></td><td>AI, Research and Media-native</td>
+<td>AI, research, content, meeting, or media-native platform with agent-relevant workflows.</td><td>API key, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.reducto.ai/agent-guide" target="_blank">source</a> <a href="https://docs.reducto.ai/quickstart" target="_blank">source</a></td></tr><tr>
+<td>96</td><td><b>Devin</b></td><td>AI, Research and Media-native</td>
+<td>AI, research, content, meeting, or media-native platform with agent-relevant workflows.</td><td>API key, token</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.devin.ai/api-reference/authentication" target="_blank">source</a> <a href="https://docs.devin.ai/api-reference/overview" target="_blank">source</a></td></tr><tr>
+<td>97</td><td><b>higgsfield</b></td><td>AI, Research and Media-native</td>
+<td>AI, research, content, meeting, or media-native platform with agent-relevant workflows.</td><td>API key, token</td>
+<td><span class="pill">Self-serve</span></td><td>Unknown</td>
+<td>Yes</td><td>Needs deeper research</td>
+<td>Public API surface unclear</td><td><a href="https://docs.higgsfield.ai/docs/authentication" target="_blank">source</a> <a href="https://docs.higgsfield.ai/docs/api-reference/overview" target="_blank">source</a></td></tr><tr>
+<td>98</td><td><b>Mermaid CLI</b></td><td>AI, Research and Media-native</td>
+<td>AI, research, content, meeting, or media-native platform with agent-relevant workflows.</td><td>token</td>
+<td><span class="pill">Self-serve</span></td><td>REST, GraphQL</td>
+<td>No</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://docs.github.com/en" target="_blank">source</a> <a href="https://github.com/mermaid-js/mermaid-cli" target="_blank">source</a></td></tr><tr>
+<td>99</td><td><b>YouTube Transcript</b></td><td>AI, Research and Media-native</td>
+<td>AI, research, content, meeting, or media-native platform with agent-relevant workflows.</td><td>API key</td>
+<td><span class="pill">Self-serve</span></td><td>REST</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://transcriptapi.com/docs/api" target="_blank">source</a> <a href="https://transcriptapi.com" target="_blank">source</a></td></tr><tr>
+<td>100</td><td><b>Grain</b></td><td>AI, Research and Media-native</td>
+<td>AI, research, content, meeting, or media-native platform with agent-relevant workflows.</td><td>OAuth2, token</td>
+<td><span class="pill">Self-serve</span></td><td>GraphQL</td>
+<td>Yes</td><td>Likely buildable</td>
+<td>No major public API blocker detected in the automated pass</td><td><a href="https://developers.grain.com" target="_blank">source</a> <a href="https://support.grain.com/en/articles/15507288-grain-api" target="_blank">source</a></td></tr></tbody></table></div>
+<h2>Limitations</h2><p class="sub">Search snippets and documentation change. Some apps intentionally expose API details only after login, plan purchase, or partnership. The correct output in those cases is uncertainty or a gate—not a guessed answer. This page is a generated artifact, not a claim that every first-pass row is correct.</p>
+</div></body></html>
