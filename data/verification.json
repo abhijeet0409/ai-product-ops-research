@@ -1,0 +1,232 @@
+{
+  "sample_size": 10,
+  "checks": [
+    {
+      "id": 82,
+      "app": "Plaid",
+      "checks": {
+        "auth_method": true,
+        "access": true,
+        "api_surface": true,
+        "mcp": true
+      },
+      "auto_score": 1.0,
+      "fresh_auth": "OAuth2, API key, Basic, token, JWT",
+      "fresh_access": "Self-serve",
+      "fresh_api_surface": "Unknown",
+      "fresh_mcp": true,
+      "fresh_evidence_urls": [
+        "https://plaid.com/plaid-exchange/docs/authentication",
+        "https://plaid.com/core-exchange/docs/authentication",
+        "https://plaid.com/docs/api/oauth",
+        "https://plaid.com/docs/api",
+        "https://plaid.com/docs/resources/mcp"
+      ],
+      "human_status": "PENDING"
+    },
+    {
+      "id": 15,
+      "app": "Pylon",
+      "checks": {
+        "auth_method": true,
+        "access": true,
+        "api_surface": true,
+        "mcp": true
+      },
+      "auto_score": 1.0,
+      "fresh_auth": "OAuth2, API key, Basic, JWT",
+      "fresh_access": "Unknown",
+      "fresh_api_surface": "GraphQL",
+      "fresh_mcp": true,
+      "fresh_evidence_urls": [
+        "https://docs.usepylon.com/pylon-docs/developer/api/authentication",
+        "https://docs.usepylon.com/pylon-docs/developer/api",
+        "https://www.usepylon.com",
+        "https://docs.pylonsync.com/auth/api-keys",
+        "https://docs.pylonsync.com/auth/oauth"
+      ],
+      "human_status": "PENDING"
+    },
+    {
+      "id": 4,
+      "app": "Attio",
+      "checks": {
+        "auth_method": true,
+        "access": true,
+        "api_surface": true,
+        "mcp": false
+      },
+      "auto_score": 0.75,
+      "fresh_auth": "OAuth2, API key, Basic, token",
+      "fresh_access": "Self-serve",
+      "fresh_api_surface": "REST",
+      "fresh_mcp": false,
+      "fresh_evidence_urls": [
+        "https://docs.attio.com/rest-api/guides/authentication",
+        "https://docs.attio.com/rest-api/tutorials/connect-an-app-through-oauth",
+        "https://attio.com/help/reference/apps/generating-an-api-key",
+        "https://attio.com/platform/developers",
+        "https://attio.com"
+      ],
+      "human_status": "PENDING"
+    },
+    {
+      "id": 95,
+      "app": "Reducto",
+      "checks": {
+        "auth_method": true,
+        "access": true,
+        "api_surface": true,
+        "mcp": true
+      },
+      "auto_score": 1.0,
+      "fresh_auth": "OAuth2, API key, token",
+      "fresh_access": "Self-serve",
+      "fresh_api_surface": "Unknown",
+      "fresh_mcp": true,
+      "fresh_evidence_urls": [
+        "https://docs.reducto.ai/mcp-server",
+        "https://docs.reducto.ai/overview",
+        "https://reducto.ai/developers",
+        "https://docs.reducto.ai/api-reference/parse",
+        "https://reducto.ai"
+      ],
+      "human_status": "PENDING"
+    },
+    {
+      "id": 36,
+      "app": "Klaviyo",
+      "checks": {
+        "auth_method": true,
+        "access": true,
+        "api_surface": true,
+        "mcp": true
+      },
+      "auto_score": 1.0,
+      "fresh_auth": "OAuth2, API key, token",
+      "fresh_access": "Self-serve",
+      "fresh_api_surface": "REST",
+      "fresh_mcp": false,
+      "fresh_evidence_urls": [
+        "https://academy.klaviyo.com/en-us/courses/build-an-oauth-app-with-klaviyo/lessons/set-up-your-oauth-flow",
+        "https://developers.klaviyo.com/en/docs/authenticate_",
+        "https://developers.klaviyo.com/en/docs/set_up_oauth",
+        "https://help.klaviyo.com/hc/en-us/articles/360045726811",
+        "https://developers.klaviyo.com/en"
+      ],
+      "human_status": "PENDING"
+    },
+    {
+      "id": 32,
+      "app": "Meta Ads",
+      "checks": {
+        "auth_method": false,
+        "access": true,
+        "api_surface": true,
+        "mcp": false
+      },
+      "auto_score": 0.5,
+      "fresh_auth": "Unknown",
+      "fresh_access": "Unknown",
+      "fresh_api_surface": "Unknown",
+      "fresh_mcp": false,
+      "fresh_evidence_urls": [],
+      "human_status": "PENDING"
+    },
+    {
+      "id": 29,
+      "app": "Aircall",
+      "checks": {
+        "auth_method": true,
+        "access": true,
+        "api_surface": true,
+        "mcp": true
+      },
+      "auto_score": 1.0,
+      "fresh_auth": "OAuth2, API key, Basic, token",
+      "fresh_access": "Self-serve",
+      "fresh_api_surface": "REST",
+      "fresh_mcp": false,
+      "fresh_evidence_urls": [
+        "https://developers.aircall.io/api-references",
+        "https://developer.aircall.io/docs/oauth",
+        "https://developer.aircall.io/docs/basic-authentication",
+        "https://support.aircall.io/en-gb/articles/10375355327517",
+        "https://developers.aircall.io/tutorials"
+      ],
+      "human_status": "PENDING"
+    },
+    {
+      "id": 18,
+      "app": "Help Scout",
+      "checks": {
+        "auth_method": true,
+        "access": true,
+        "api_surface": true,
+        "mcp": false
+      },
+      "auto_score": 0.75,
+      "fresh_auth": "OAuth2, API key, token",
+      "fresh_access": "Self-serve",
+      "fresh_api_surface": "Unknown",
+      "fresh_mcp": true,
+      "fresh_evidence_urls": [
+        "https://developer.helpscout.com/mailbox-api/overview/authentication",
+        "https://www.helpscout.com/knowledge-base",
+        "https://www.helpscout.com",
+        "https://github.com/drewburchfield/help-scout-mcp-server",
+        "https://deepwiki.com/drewburchfield/help-scout-mcp-server/2.1-prerequisites-and-help-scout-setup"
+      ],
+      "human_status": "PENDING"
+    },
+    {
+      "id": 14,
+      "app": "Front",
+      "checks": {
+        "auth_method": true,
+        "access": true,
+        "api_surface": true,
+        "mcp": true
+      },
+      "auto_score": 1.0,
+      "fresh_auth": "OAuth2",
+      "fresh_access": "Self-serve",
+      "fresh_api_surface": "Unknown",
+      "fresh_mcp": true,
+      "fresh_evidence_urls": [
+        "https://community.front.com/api-news-updates-40/the-front-mcp-server-is-here-beta-3712",
+        "https://community.front.com/p/developers",
+        "https://help.front.com/en/articles/2482",
+        "https://front.com",
+        "https://dev.frontapp.com/docs/core-api-getting-started"
+      ],
+      "human_status": "PENDING"
+    },
+    {
+      "id": 87,
+      "app": "Xero",
+      "checks": {
+        "auth_method": true,
+        "access": true,
+        "api_surface": true,
+        "mcp": true
+      },
+      "auto_score": 1.0,
+      "fresh_auth": "OAuth2, API key, token",
+      "fresh_access": "Self-serve",
+      "fresh_api_surface": "SOAP",
+      "fresh_mcp": true,
+      "fresh_evidence_urls": [
+        "https://developer.xero.com",
+        "https://devblog.xero.com/xero-introduces-new-model-context-protocol-server-for-smarter-accounting-4d195ccaeda5?gi=b7421968917e",
+        "https://www.apideck.com/blog/how-to-get-xero-api-key",
+        "https://satvasolutions.com/blog/xero-api-integration-guide",
+        "https://github.com/XeroAPI/xero-mcp-server"
+      ],
+      "human_status": "PENDING"
+    }
+  ],
+  "auto_accuracy": 0.9,
+  "human_accuracy": null,
+  "human_notes": "Open data/human_review.csv, mark PASS/FAIL after opening the evidence URLs, then rerun report."
+}
