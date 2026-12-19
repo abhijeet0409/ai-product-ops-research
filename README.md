@@ -7,7 +7,22 @@ A repeatable research pipeline for the Composio take-home. It searches official-
 ## Important honesty rule
 Do not invent accuracy numbers or evidence. The automated classifier is a first pass. The sampled rows must be checked by a human against the linked documentation before claiming final accuracy.
 
-## Setup (Windows PowerShell)
+## View or rebuild the saved report offline
+
+Run these commands from the repository root with Python 3. No package
+installation, credentials, web searches, or live verification are needed.
+The rebuild uses the checked-in result and verification snapshots and rewrites
+only `public/index.html`; it does not update the evidence in them.
+
+```sh
+python run.py --offline-report
+python -m http.server 8000 --directory public
+```
+
+Open http://localhost:8000. Skip the first command if you only want to see
+the existing HTML. Use the live setup below to collect new research.
+
+## Setup for live research (Windows PowerShell)
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1

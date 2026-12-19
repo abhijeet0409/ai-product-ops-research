@@ -2,8 +2,7 @@ import argparse
 import os
 import json
 
-from researcher import run_research
-from verifier import run_verification
+from pathlib import Path
 from analyzer import build_analysis
 from generate_report import build_report
 
@@ -70,7 +69,33 @@ def main():
         action="store_true"
     )
 
+    parser.add_argument(
+        "--offline-report",
+        action="store_true",
+        help="Rebuild the HTML report from saved results without network requests.",
+    )
+
     args = parser.parse_args()
+
+    if args.offline_report:
+        try:
+            with Path(RESULTS_FILE).open(encoding="utf-8") as f:
+                results = json.load(f)
+            with Path(DATA_DIR, "verification.json").open(encoding="utf-8") as f:
+                verification = json.load(f)
+            if not isinstance(results, list) or not results:
+                raise ValueError("Expected a nonempty list of saved research results.")
+            if not isinstance(verification, dict):
+                raise ValueError("Expected a saved verification object.")
+            Path("public").mkdir(exist_ok=True)
+            build_report(results, verification, build_analysis(results, verification))
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            parser.exit(1, f"Cannot build offline report: {error}\n")
+        print("Built public/index.html from saved data; no live checks were performed.")
+        return
+
+    from researcher import run_research
+    from verifier import run_verification
 
     os.makedirs(DATA_DIR, exist_ok=True)
     os.makedirs("public", exist_ok=True)
